@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lionel Messi - Player Profile</title>
+  <style>
+    :root {
+      --bg: #050816;
+      --bg-alt: #0b1020;
+      --card-bg: #111827;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: #1f2937;
+      --danger: #f97373;
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0, #020617 55%, #000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1100px;
+      background: linear-gradient(135deg, #020617cc, #020617ee);
+      border-radius: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      box-shadow:
+        0 32px 80px rgba(15, 23, 42, 0.65),
+        0 0 0 1px rgba(15, 23, 42, 0.8);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+
+    @media (max-width: 900px) {
+      body {
+        padding: 16px 8px 32px;
+      }
+
+      .page {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero {
+      position: relative;
+      padding: 28px 32px 32px;
+      background:
+        radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.18), transparent 55%),
+        radial-gradient(circle at 80% 0, rgba(59, 130, 246, 0.2), transparent 52%),
+        radial-gradient(circle at 50% 100%, rgba(34, 197, 94, 0.14), transparent 55%),
+        linear-gradient(135deg, #020617, #020617);
+    }
+
+    .hero-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.52);
+      color: var(--text-muted);
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.15), transparent 55%);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #22c55e, #16a34a);
+      box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.3), 0 0 12px rgba(22, 163, 74, 0.8);
+    }
+
+    .hero-name {
+      font-size: clamp(1.9rem, 3vw, 2.25rem);
+      font-weight: 650;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-name span.highlight {
+      background: linear-gradient(120deg, #38bdf8, #a855f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-name-tag {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .hero-meta-row span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-separator {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.55);
+    }
+
+    .hero-summary {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 24px;
+    }
+
+    .hero-summary strong {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .chip {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: var(--text-muted);
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.18), transparent 55%);
+    }
+
+    .chips-primary .chip {
+      border-color: rgba(56, 189, 248, 0.6);
+      color: #bae6fd;
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.25), transparent 55%);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .stat-card {
+      position: relative;
+      padding: 10px 11px 11px;
+      border-radius: 14px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.08), transparent 55%),
+        linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.96));
+      overflow: hidden;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-suffix {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+    }
+
+    .stat-caption {
+      margin-top: 5px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .stat-trend {
+      margin-left: auto;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 2px 6px 3px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 197, 94, 0.7);
+      color: #bbf7d0;
+      background: rgba(22, 163, 74, 0.16);
+    }
+
+    .timeline {
+      margin-bottom: 8px;
+    }
+
+    .timeline-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .timeline-track {
+      position: relative;
+      height: 32px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 0 0, rgba(30, 64, 175, 0.4), transparent 55%),
+        linear-gradient(90deg, #020617, #020617);
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .timeline-segment {
+      height: 100%;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      white-space: nowrap;
+    }
+
+    .timeline-segment + .timeline-segment {
+      margin-left: 2px;
+    }
+
+    .bar-barca {
+      flex: 0 0 57%;
+      background: linear-gradient(90deg, #2563eb, #1d4ed8);
+      color: #dbeafe;
+    }
+
+    .bar-psg {
+      flex: 0 0 13%;
+      background: linear-gradient(90deg, #1d4ed8, #18181b);
+      color: #e4e4e7;
+    }
+
+    .bar-miami {
+      flex: 1;
+      background: linear-gradient(90deg, #e11d48, #fb7185);
+      color: #ffe4e6;
+    }
+
+    .timeline-year-markers {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .button-primary,
+    .button-ghost {
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      background: none;
+      color: inherit;
+      text-decoration: none;
+      transition: all 0.16s ease-out;
+    }
+
+    .button-primary {
+      border-color: rgba(56, 189, 248, 0.8);
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.25), transparent 55%),
+        linear-gradient(135deg, #0f172a, #0b1120);
+      color: #e0f2fe;
+      box-shadow:
+        0 12px 30px rgba(15, 23, 42, 0.9),
+        0 0 0 1px rgba(15, 23, 42, 0.8);
+    }
+
+    .button-primary:hover {
+      transform: translateY(-1px);
+      box-shadow:
+        0 18px 40px rgba(15, 23, 42, 0.95),
+        0 0 0 1px rgba(15, 23, 42, 0.9);
+      border-color: rgba(96, 165, 250, 1);
+    }
+
+    .button-ghost {
+      border-color: rgba(55, 65, 81, 0.9);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-muted);
+    }
+
+    .button-ghost:hover {
+      border-color: rgba(148, 163, 184, 0.9);
+      color: #e5e7eb;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .secondary {
+      border-left: 1px solid rgba(30, 64, 175, 0.4);
+      background:
+        radial-gradient(circle at 100% 0, rgba(236, 72, 153, 0.25), transparent 55%),
+        linear-gradient(135deg, #020617, #020617);
+      padding: 24px 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .avatar-card {
+      position: relative;
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      background:
+        radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.3), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(236, 72, 153, 0.35), transparent 55%),
+        linear-gradient(145deg, #020617, #020617);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      overflow: hidden;
+    }
+
+    .avatar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 5px;
+      border-radius: 999px;
+      border: 1px solid rgba(15, 23, 42, 0.8);
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(16px);
+      color: #e5e7eb;
+      font-size: 11px;
+      margin-bottom: 14px;
+    }
+
+    .avatar-pill img.flag {
+      width: 20px;
+      height: 14px;
+      border-radius: 3px;
+      object-fit: cover;
+      border: 1px solid rgba(15, 23, 42, 0.8);
+    }
+
+    .avatar-pill span.role {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .avatar-figure {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, 0.85);
+      background:
+        radial-gradient(circle at 20% 0, rgba(56, 189, 248, 0.45), transparent 55%),
+        radial-gradient(circle at 80% 100%, rgba(236, 72, 153, 0.55), transparent 55%);
+      padding: 12px 10px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-jersey {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #f9fafb;
+      text-shadow:
+        0 0 18px rgba(15, 23, 42, 0.9),
+        0 0 40px rgba(8, 47, 73, 0.9);
+    }
+
+    .avatar-no {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+    }
+
+    .avatar-club {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(15, 23, 42, 0.9);
+      font-size: 11px;
+      color: #fecaca;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .avatar-club-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #fb7185, #e11d48);
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.5), 0 0 12px rgba(248, 113, 113, 0.9);
+    }
+
+    .avatar-footnote {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .section-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .detail-item {
+      padding: 8px 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      background: radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.08), transparent 55%),
+        rgba(15, 23, 42, 0.96);
+      font-size: 11px;
+    }
+
+    .detail-label {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      font-size: 10px;
+    }
+
+    .detail-value {
+      font-size: 12px;
+      color: #e5e7eb;
+    }
+
+    .honours-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .honours-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .honour-name {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .honour-count {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .quote-block {
+      margin-top: 6px;
+      padding: 10px 11px 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(55, 65, 81, 0.95);
+      background:
+        radial-gradient(circle at 0 0, rgba(56, 189, 248, 0.16), transparent 55%),
+        rgba(15, 23, 42, 0.98);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .quote-text {
+      font-style: italic;
+      margin-bottom: 4px;
+    }
+
+    .quote-source {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(156, 163, 175, 0.9);
+    }
+
+    .footer-row {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 10px;
+      color: var(--text-muted);
+      padding-top: 6px;
+      border-top: 1px solid rgba(30, 64, 175, 0.45);
+    }
+
+    .footer-row a {
+      color: #93c5fd;
+      text-decoration: none;
+    }
+
+    .footer-row a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="page" aria-labelledby="player-heading">
+    <section class="hero">
+      <header class="hero-header">
+        <div class="hero-title-block">
+          <div class="badge-row">
+            <span class="badge">
+              <span class="badge-dot"></span>
+              Active · Legend Profile
+            </span>
+          </div>
+          <h1 id="player-heading" class="hero-name">
+            Lionel <span class="highlight">Messi</span>
+            <span class="hero-name-tag">Forward · Playmaker</span>
+          </h1>
+        </div>
+      </header>
+
+      <div class="hero-meta-row" aria-label="Player summary meta">
+        <span>Born 24 June 1987 · Rosario, Argentina</span>
+        <span class="dot-separator"></span>
+        <span>Left-footed · Height 1.70&nbsp;m</span>
+        <span class="dot-separator"></span>
+        <span>Current club: Inter Miami CF</span>
+      </div>
+
+      <p class="hero-summary">
+        Lionel Messi is widely regarded as one of the
+        <strong>greatest footballers in history</strong>, known for his close control,
+        vision, and goal-scoring consistency. Across Barcelona, Paris Saint‑Germain, Inter
+        Miami, and the Argentina national team, he has broken records for
+        <strong>goals, assists, and major trophies</strong>, while redefining the role of
+        the modern playmaker‑forward.
+      </p>
+
+      <div class="hero-tags">
+        <div class="chips-primary">
+          <span class="chip">Playmaker</span>
+          <span class="chip">False 9</span>
+          <span class="chip">Right winger</span>
+        </div>
+        <span class="chip">Free-kick specialist</span>
+        <span class="chip">Creative leader</span>
+      </div>
+
+      <div class="stat-grid" aria-label="Career highlights">
+        <article class="stat-card">
+          <div class="stat-label">Official career goals*</div>
+          <div class="stat-value-row">
+            <span class="stat-value">800+</span>
+            <span class="stat-suffix">Goals</span>
+          </div>
+          <p class="stat-caption">
+            Club &amp; country in senior competitions (league, cups, internationals).
+          </p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-label">Goal contributions</div>
+          <div class="stat-value-row">
+            <span class="stat-value">1,100+</span>
+            <span class="stat-suffix">G+A</span>
+            <span class="stat-trend">All-time elite</span>
+          </div>
+          <p class="stat-caption">
+            Combined goals and assists across senior club and international matches.
+          </p>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-label">Senior trophies</div>
+          <div class="stat-value-row">
+            <span class="stat-value">40+</span>
+            <span class="stat-suffix">Titles</span>
+          </div>
+          <p class="stat-caption">
+            Including league titles, Champions League, Copa América &amp; FIFA World Cup.
+          </p>
+        </article>
+      </div>
+
+      <section class="timeline" aria-label="Club career timeline">
+        <p class="timeline-label">Club career span</p>
+        <div class="timeline-track">
+          <div class="timeline-segment bar-barca">Barcelona</div>
+          <div class="timeline-segment bar-psg">PSG</div>
+          <div class="timeline-segment bar-miami">Inter Miami</div>
+        </div>
+        <div class="timeline-year-markers">
+          <span>2004</span>
+          <span>2021</span>
+          <span>2023</span>
+        </div>
+        <div class="cta-row">
+          <a
+            class="button-primary"
+            href="https://en.wikipedia.org/wiki/Lionel_Messi"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Full career overview
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            class="button-ghost"
+            href="https://www.mlssoccer.com/players/lionel-messi/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Inter Miami profile
+          </a>
+        </div>
+      </section>
+    </section>
+
+    <aside class="secondary" aria-label="Additional player details">
+      <section class="avatar-card">
+        <div class="avatar-pill">
+          <img
+            class="flag"
+            src="https://upload.wikimedia.org/wikipedia/commons/1/1a/Flag_of_Argentina.svg"
+            alt="Flag of Argentina"
+          />
+          <span>Argentina</span>
+          <span class="role">National team captain</span>
+        </div>
+
+        <div class="avatar-figure" aria-hidden="true">
+          <div class="avatar-no">No. 10</div>
+          <div class="avatar-jersey">MESSI</div>
+          <div class="avatar-club">
+            <span class="avatar-club-dot"></span>
+            Inter Miami CF
+          </div>
+          <p class="avatar-footnote">
+            Creative left-footed forward known for dribbling, passing range &amp;
+            decision-making in tight spaces.
+          </p>
+        </div>
+      </section>
+
+      <section aria-label="Key profile details">
+        <h2 class="section-title">Profile snapshot</h2>
+        <p class="section-subtitle">
+          Core personal &amp; playing details that define Lionel Messi&apos;s football
+          identity.
+        </p>
+        <div class="detail-grid">
+          <article class="detail-item">
+            <div class="detail-label">Full name</div>
+            <div class="detail-value">Lionel Andrés Messi</div>
+          </article>
+          <article class="detail-item">
+            <div class="detail-label">Position</div>
+            <div class="detail-value">Forward / Attacking midfielder</div>
+          </article>
+          <article class="detail-item">
+            <div class="detail-label">Nationality</div>
+            <div class="detail-value">Argentinian</div>
+          </article>
+          <article class="detail-item">
+            <div class="detail-label">International debut</div>
+            <div class="detail-value">2005 vs. Hungary</div>
+          </article>
+          <article class="detail-item">
+            <div class="detail-label">World Cup</div>
+            <div class="detail-value">Winner 2022 · Golden Ball (2014, 2022)</div>
+          </article>
+          <article class="detail-item">
+            <div class="detail-label">Ballon d&apos;Or</div>
+            <div class="detail-value">Record 8 awards</div>
+          </article>
+        </div>
+      </section>
+
+      <section aria-label="Major honours">
+        <h2 class="section-title">Major honours</h2>
+        <ul class="honours-list">
+          <li>
+            <span class="honour-name">Ballon d&apos;Or</span>
+            <span class="honour-count">8×</span>
+          </li>
+          <li>
+            <span class="honour-name">UEFA Champions League</span>
+            <span class="honour-count">4×</span>
+          </li>
+          <li>
+            <span class="honour-name">La Liga titles</span>
+            <span class="honour-count">10×</span>
+          </li>
+          <li>
+            <span class="honour-name">FIFA World Cup</span>
+            <span class="honour-count">1× (2022)</span>
+          </li>
+          <li>
+            <span class="honour-name">Copa América</span>
+            <span class="honour-count">1× (2021)</span>
+          </li>
+        </ul>
+        <p class="section-subtitle">
+          *Counts approximate and focused on senior competitive matches and major trophies.
+        </p>
+      </section>
+
+      <section aria-label="Playing style & quote">
+        <h2 class="section-title">Playing style</h2>
+        <p class="section-subtitle">
+          Messi combines low centre of gravity, acceleration, and decision‑making with elite
+          end product in goals and assists.
+        </p>
+        <div class="quote-block">
+          <p class="quote-text">
+            “For me, Lionel Messi is the best player in the world and one of the greatest
+            in the history of football.”
+          </p>
+          <p class="quote-source">Pep Guardiola · Former Barcelona coach</p>
+        </div>
+      </section>
+
+      <div class="footer-row">
+        <span>Last updated: 2024 · Stats and honours are approximate and subject to change.</span>
+        <a
+          href="https://en.wikipedia.org/wiki/Lionel_Messi"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Verify on official sources
+        </a>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
+
